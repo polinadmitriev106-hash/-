@@ -1,0 +1,58 @@
+# Secrets / environment
+.env
+.env.*
+!.env.example
+
+# Telegram and API credentials
+telegram-bot-config*.json
+*credentials*.json
+*secret*.json
+
+# Экспорт воркфлоу бота: внутри системный текст ассистента и служебная метка
+Шестерёнка — Telegram-ассистент.json
+
+# Руководства сторонних производителей
+car_manuals.md
+
+# Данные клиентов, выгрузки и переписка
+*.xlsx
+shesterenka-perepiska-vse.docx
+
+# Локальные настройки Claude
+.claude/
+settings-local.json
+
+# Архив удалённых дублей сайта
+_архив-*.zip
+_на-удаление/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+build/
+coverage/
+npm-debug.log*
+yarn-error.log*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs / temp
+*.log
+tmp/
+.tmp/

@@ -1,0 +1,6 @@
+_redirects
+CLAUDE.md
+README.md
+.env
+.env.*
+*.json.bak

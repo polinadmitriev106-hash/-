@@ -1,0 +1,38 @@
+# Адреса без .html отдают те же страницы (переписывание, ответ 200).
+# Работает при любом способе публикации, включая перетаскивание папки в Netlify.
+
+/ /index.html 200
+/index /index.html 200
+/uslugi /uslugi.html 200
+/uslugi/ /uslugi.html 200
+/uslugi-to /uslugi-to.html 200
+/uslugi-to/ /uslugi-to.html 200
+/uslugi-tormoza /uslugi-tormoza.html 200
+/uslugi-tormoza/ /uslugi-tormoza.html 200
+/uslugi-grm /uslugi-grm.html 200
+/uslugi-grm/ /uslugi-grm.html 200
+/uslugi-diagnostika /uslugi-diagnostika.html 200
+/uslugi-diagnostika/ /uslugi-diagnostika.html 200
+/uslugi-kondicioner /uslugi-kondicioner.html 200
+/uslugi-kondicioner/ /uslugi-kondicioner.html 200
+/uslugi-shinomontazh /uslugi-shinomontazh.html 200
+/uslugi-shinomontazh/ /uslugi-shinomontazh.html 200
+/ceny /ceny.html 200
+/ceny/ /ceny.html 200
+/faq /faq.html 200
+/faq/ /faq.html 200
+/garantiya-oplata /garantiya-oplata.html 200
+/garantiya-oplata/ /garantiya-oplata.html 200
+/kontakty /kontakty.html 200
+/kontakty/ /kontakty.html 200
+/privacy /privacy.html 200
+/privacy/ /privacy.html 200
+
+# Прежние варианты адресов — на случай старых ссылок и закладок
+/price /ceny.html 200
+/prices /ceny.html 200
+/garantiya /garantiya-oplata.html 200
+/booking /kontakty.html 200
+
+# Страницы 404 в этом файле нет: файл 404.html Netlify отдаёт сам
+# для любого адреса, которому не соответствует файл.
