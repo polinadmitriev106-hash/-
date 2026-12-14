@@ -208,8 +208,11 @@ if (form) {
   bDate.addEventListener('change', fillTimes);
   fillTimes();
 
-  // Заявка уходит в n8n (воркфлоу «Шестерёнка — запись с сайта»), оттуда — в Google Таблицу и в Telegram администратору
- const BOOKING_URL = 'https://feels-competitive-resolution-baseline.trycloudflare.com/webhook/shesterenka-booking';
+  // Заявка уходит в n8n (воркфлоу «Шестерёнка — запись с сайта»), оттуда — в Google Таблицу и в Telegram администратору.
+  // Адрес — постоянный туннель Microsoft Dev Tunnels к локальному n8n (туннель shesterenka.euw).
+  // Он привязан к туннелю и не меняется при перезапуске хоста: чтобы поднять его снова,
+  // достаточно выполнить `devtunnel host shesterenka.euw`.
+  const BOOKING_URL = 'https://hq6h6q6h-5678.euw.devtunnels.ms/webhook/shesterenka-booking';
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const val = id => document.getElementById(id).value.trim();
