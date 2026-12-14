@@ -16,12 +16,18 @@
   --display:"Unbounded", "Arial Black", system-ui, sans-serif;
   --body:"Golos Text", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* шапка и подвал тёмные при любой теме: фон, текст, второстепенный текст, линии */
+  --head-bg:#24133d;
+  --head-ink:#f3f0f8;
+  --head-muted:rgba(243,240,248,.78);
+  --head-line:rgba(255,255,255,.16);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0e0d12; --paper:#18171e; --ink:#ecebf0; --muted:#9d9aa8; --line:#2d2a35;
     --violet:#a985f0; --violet-soft:#261d3a; --violet-deep:#2a1f45; --on-violet:#0e0d12;
     --yellow:#f5c842; --yellow-ink:#f5c842; --ok:#7cc993; --err:#f2a49c;
+    --head-bg:#0e0d12; --head-ink:#ecebf0; --head-muted:#9d9aa8; --head-line:#2d2a35;
     color-scheme:dark;
   }
 }
@@ -29,6 +35,7 @@
   --bg:#0e0d12; --paper:#18171e; --ink:#ecebf0; --muted:#9d9aa8; --line:#2d2a35;
   --violet:#a985f0; --violet-soft:#261d3a; --violet-deep:#2a1f45; --on-violet:#0e0d12;
   --yellow:#f5c842; --yellow-ink:#f5c842; --ok:#7cc993; --err:#f2a49c;
+  --head-bg:#0e0d12; --head-ink:#ecebf0; --head-muted:#9d9aa8; --head-line:#2d2a35;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -327,3 +334,20 @@ body[data-nav="index.html"]{overflow-x:clip}
 .hero .facts b{color:#f5c842}
 .hero .facts span{color:rgba(243,240,248,.78)}
 .hero .btn.ghost{color:#f3f0f8;border-color:rgba(255,255,255,.42)}
+
+/* ===== Шапка: тёмный фон (совпадает с тёмной темой сайта) ===== */
+.top{background:var(--head-bg)}
+.brand,.top-phone{color:var(--head-ink)}
+.brand-sub,.top nav a{color:var(--head-muted)}
+.top nav a:hover,.top nav a[aria-current="page"]{color:var(--head-ink)}
+.top-phone:hover{color:var(--yellow)}
+/* на главной полоса отступа первой секции — тот же тёмный фон, без светлой линии */
+body[data-nav="index.html"] .hero-wrap{background:var(--head-bg);border-top-color:var(--head-bg)}
+
+/* ===== Подвал: тот же тёмный фон, на всех страницах ===== */
+footer{background:var(--head-bg);border-top:1px solid var(--head-line);color:var(--head-muted)}
+footer .label{color:var(--head-muted)}
+footer b{color:var(--head-ink)}
+.foot-col a{color:var(--head-muted)}
+.foot-col a:hover{color:var(--head-ink)}
+footer .tel{color:var(--head-ink)}

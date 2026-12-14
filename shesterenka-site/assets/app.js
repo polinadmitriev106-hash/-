@@ -209,10 +209,12 @@ if (form) {
   fillTimes();
 
   // Заявка уходит в n8n (воркфлоу «Шестерёнка — запись с сайта»), оттуда — в Google Таблицу и в Telegram администратору.
-  // Адрес — постоянный туннель Microsoft Dev Tunnels к локальному n8n (туннель shesterenka.euw).
-  // Он привязан к туннелю и не меняется при перезапуске хоста: чтобы поднять его снова,
-  // достаточно выполнить `devtunnel host shesterenka.euw`.
-  const BOOKING_URL = 'https://hq6h6q6h-5678.euw.devtunnels.ms/webhook/shesterenka-booking';
+  // Адрес — постоянный туннель Microsoft Dev Tunnels (туннель shesterenka.euw), порт 5679.
+  // Порт 5679 ведёт не напрямую в n8n, а в прокси .claude/webhook-proxy.cjs: прокси пропускает
+  // только пути /webhook/*, поэтому редактор n8n остаётся закрытым снаружи, а заявки доходят.
+  // Прокси должен быть запущен на этом компьютере — `node .claude/webhook-proxy.cjs`,
+  // иначе заявки с сайта не дойдут. Поднять туннель заново: `devtunnel host shesterenka.euw`.
+  const BOOKING_URL = 'https://hq6h6q6h-5679.euw.devtunnels.ms/webhook/shesterenka-booking';
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const val = id => document.getElementById(id).value.trim();
