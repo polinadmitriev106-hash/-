@@ -3,11 +3,11 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/index", "destination": "/index.html" },
-    { "source": "/price", "destination": "/ceny.html" },
-    { "source": "/prices", "destination": "/ceny.html" },
-    { "source": "/garantiya", "destination": "/garantiya-oplata.html" },
-    { "source": "/booking", "destination": "/kontakty.html" }
+    { "source": "/index", "destination": "/" },
+    { "source": "/price", "destination": "/ceny" },
+    { "source": "/prices", "destination": "/ceny" },
+    { "source": "/garantiya", "destination": "/garantiya-oplata" },
+    { "source": "/booking", "destination": "/kontakty" }
   ],
   "headers": [
     {
